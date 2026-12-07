@@ -642,3 +642,9 @@ a.pag-img.left:before {
     }
   }
 }
+
+.foro-tit .foro-info {
+  display: flex !important;
+  font-size: var(--txt-size-3);
+  text-transform: uppercase;
+}
