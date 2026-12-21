@@ -7,11 +7,30 @@
         if (document.getElementById('Grupo')) armarRegistro();
         else if (document.getElementById('pb')) armarExtras();
       } catch (e) { if (window.console) console.log('registro-form:', e); }
+      ajustarAlto();
     } else if (intentos++ < 80) {
       setTimeout(esperar, 150);
     }
   }
   esperar();
+
+
+ 
+  function ajustarAlto() {
+    var marco = window.frameElement;
+    var form = $('miFormulario');
+    if (!marco || !form) return;
+    function medir() {
+      try {
+        var h = Math.ceil(form.getBoundingClientRect().bottom + (window.pageYOffset || 0)) + 24;
+        if (h > 80 && marco.offsetParent !== null) marco.style.height = h + 'px';
+      } catch (e) {}
+    }
+    medir();
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(form);
+    window.addEventListener('resize', medir);
+    [400, 1200, 2500, 5000].forEach(function (t) { setTimeout(medir, t); });
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -22,8 +41,6 @@
     return e;
   }
 
-  /* Campo = etiqueta + control original + ayuda opcional.
-     Se mueve el control original, no se copia. */
   function campo(id, o) {
     o = o || {};
     var ctl = $(id);
@@ -44,7 +61,6 @@
     for (var i = 0; i < fs.length; i++) fs[i].className += ' rf-viejo';
   }
 
-  /* ================= h2: registro único ================= */
   function armarRegistro() {
     var host = $('form_inner_placeholder');
     var rf = crear('div', 'rf');
@@ -132,7 +148,6 @@
     a1.appendChild(r1);
     c1.appendChild(a1);
 
-    /* --- PNJ --- */
     var c2 = crear('div', 'rf-card');
     c2.appendChild(crear('h3', null, 'Faceclaim de un PNJ'));
     c2.appendChild(crear('p', 'rf-hp', 'Solo se registra el faceclaim del personaje no jugador.'));
@@ -184,7 +199,6 @@
         req(['NombrePj', 'Perfil', 'pb'], true);
         req(['pbpnj', 'nompnj', 'exppnj'], false);
       } else {
-       
         previos = [$('NombrePj').value, $('Perfil').value];
         limpiar(['pb', 'Busqurl']);
         $('NombrePj').value = $('nompnj').value;
