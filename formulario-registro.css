@@ -115,7 +115,6 @@ body {
   margin: 2rem 0 0 !important;
 }
 
-/* ----------  (Reserva y PNJ) ---------- */
 .rf-tarjetas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -140,5 +139,18 @@ body {
 .rf-card .rf-acc .rf-bt { padding: 0 1.1rem; }
 
 @media (max-width: 640px) {
-  .rf-g, .rf-tarjetas { grid-template-columns: 1fr; }
+  .rf-g { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .rf { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .rf-tarjetas { gap: 0.7rem; }
+  .rf-card { padding: 0.9rem 0.8rem 1rem; }
+  .rf-card h3 { font-size: 1rem; letter-spacing: 0.06em; }
+  .rf-card .rf-campos { gap: 0.75rem; }
+  .rf-card .rf-acc { flex-direction: column-reverse; align-items: stretch; gap: 0.5rem; }
+  .rf-card .rf-acc .rf-bt { width: 100% !important; padding: 0 0.5rem; letter-spacing: 0.14em; }
+}
+@media (max-width: 440px) {
+  .rf-tarjetas { grid-template-columns: 1fr; }
 }
