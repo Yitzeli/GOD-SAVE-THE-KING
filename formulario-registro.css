@@ -1,0 +1,144 @@
+body {
+  overflow: auto !important;
+  margin: 0;
+  font-family: var(--txt);
+}
+
+#form_inner_placeholder > fieldset.rf-viejo { display: none !important; }
+
+#form_inner_placeholder { display: block; width: 100%; }
+
+.rf {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.4rem 1rem 1.2rem;
+  color: var(--clr-txt);
+}
+
+.rf-tit {
+  margin: 1.8rem 0 1rem;
+  text-align: center;
+  font: 300 1.55rem/1.2 var(--txt-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rf-tit:first-child { margin-top: 0.4rem; }
+
+.rf-g {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem 2rem;
+}
+.rf-centro { max-width: 455px; margin: 1.3rem auto 0; }
+.rf-centro .rf-lb, .rf-centro .rf-hp { text-align: center; }
+
+.rf-f { min-width: 0; }
+
+.rf-lb {
+  display: block;
+  margin: 0 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.rf input[type="text"],
+.rf select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  background: rgba(var(--clr-0), 0.06);
+  border: 1px solid rgba(var(--clr-0), 0.85);
+  border-radius: 0;
+  outline: 0;
+  color: var(--clr-txt);
+  font: 400 0.82rem var(--txt);
+  color-scheme: dark;
+}
+.rf input[type="text"]::placeholder { color: rgba(var(--clr-0), 0.6); }
+.rf input[type="text"]:focus,
+.rf select:focus { border-color: rgb(var(--clr-acnt)); box-shadow: 0 0 0 1px rgb(var(--clr-acnt)); }
+
+.rf-hp {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(var(--clr-0), 0.74);
+  text-align: left;
+}
+.rf-hp a { color: rgb(var(--clr-acnt)); text-decoration: underline; }
+
+.rf-chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+.rf-chips select {
+  position: absolute; left: 50%; bottom: 0;
+  width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none;
+}
+.rf-chip {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: rgba(var(--clr-0), 0.05);
+  border: 1px solid rgba(var(--clr-0), 0.55);
+  color: var(--clr-txt);
+  font: 500 0.7rem var(--txt);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.rf-chip:hover { border-color: rgb(var(--clr-acnt)); }
+.rf-chip[aria-pressed="true"] {
+  background: rgba(var(--clr-acnt), 0.28);
+  border-color: rgb(var(--clr-acnt));
+}
+
+.rf-bt, #submit_div input[type="reset"], #submit_div input[type="submit"] {
+  width: auto !important;
+  min-height: 2.75rem;
+  padding: 0 1.6rem;
+  background: rgba(var(--clr-0), 0.1);
+  border: 1px solid rgba(var(--clr-0), 1);
+  color: var(--clr-txt);
+  font: 500 0.65rem var(--txt);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.rf-bt:hover, #submit_div input:hover { background: rgba(var(--clr-acnt), 0.3); }
+.rf-bt.rf-ok, #submit_div input[type="submit"] {
+  background: rgba(var(--clr-acnt), 0.22);
+  border-color: rgb(var(--clr-acnt));
+}
+#submit_div {
+  display: flex; justify-content: center; gap: 1rem;
+  margin: 2rem 0 0 !important;
+}
+
+/* ----------  (Reserva y PNJ) ---------- */
+.rf-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  align-items: start;
+}
+.rf-card {
+  padding: 1.4rem 1.4rem 1.5rem;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(var(--clr-0), 0.3);
+}
+.rf-card h3 {
+  margin: 0;
+  font: 400 1.2rem/1.2 var(--txt-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--clr-acnt));
+}
+.rf-card .rf-hp { margin: 0.4rem 0 1.1rem; }
+.rf-card .rf-campos { display: grid; gap: 1rem; }
+.rf-card .rf-acc { display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 1.4rem; }
+.rf-card .rf-acc .rf-bt { padding: 0 1.1rem; }
+
+@media (max-width: 640px) {
+  .rf-g, .rf-tarjetas { grid-template-columns: 1fr; }
+}
