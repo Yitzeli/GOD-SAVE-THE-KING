@@ -145,7 +145,9 @@ input:checked + .content-registro {
   color: rgb(var(--clr-acnt));
 }
 
-.content-registro .gsdk-cont-txt {
+.content-registro.reg-pb .gsdk-cont-txt,
+.content-registro.reg-iden .gsdk-cont-txt,
+.content-registro.reg-grup .gsdk-cont-txt {
   height: auto !important;
   margin: 0 !important;
   overflow: visible !important;
@@ -221,6 +223,20 @@ input:checked + .content-registro {
   border: 1px solid rgba(var(--clr-0), 0.3);
   font-size: 0.8rem;
   line-height: 1.2;
+}
+
+.content-registro.reg-grup .gsdk-cont-txt .pl {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 0.4rem 0.5rem 0 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.2 !important;
+  color: var(--clr-txt) !important;
+}
+.content-registro.reg-grup .gsdk-cont-txt .pl a {
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
 }
 
 .content-registro .pl sup {
