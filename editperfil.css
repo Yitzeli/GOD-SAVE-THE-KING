@@ -73,7 +73,7 @@ textarea.inputbox {
     display: none;
 }
 
-.info-modperfil.perfilmod dl:nth-child(8), .info-modperfil.perfilmod dl:nth-child(9), .info-modperfil.perfilmod dl:nth-child(10) {
+.info-modperfil.perfilmod dl:nth-child(9), .info-modperfil.perfilmod dl:nth-child(10), .info-modperfil.perfilmod dl:nth-child(11) {
     display: none;
 }
 
