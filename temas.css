@@ -1243,3 +1243,40 @@ a.pag-img.left:before {
   padding: 2px 6px;
   margin-bottom: 4px;
 }
+
+@media screen and (max-width: 999px) {
+  .postprofile-fields,
+  .poster-postprofile:hover > .postprofile-fields {
+    padding: 8px 12px;
+  }
+
+  .postprofile-field + .postprofile-field {
+    margin-top: 3px;
+  }
+
+  span.postprofile-field-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  span.postprofile-field-content {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .postprofile-field-mensajes,
+  .postprofile-field-libras {
+    bottom: 38px;
+  }
+
+  .postprofile-field-mensajes span.postprofile-field-content,
+  .postprofile-field-libras span.postprofile-field-content {
+    font-size: 1.3rem;
+  }
+
+  .postprofile-ritmo .postprofile-field-label {
+    padding: 1px 4px;
+    margin-bottom: 1px;
+  }
+}
