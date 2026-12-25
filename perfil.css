@@ -707,3 +707,38 @@ td.perfil-tienda img {
     }
   }
 }
+
+@media screen and (min-width: 1000px) {
+  .perfil-field-content .perfil-contenido {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 0 0.6vmin;
+  }
+}
+
+.perfil-field-content .perfil-ritmo { margin: 0; }
+
+.perfil-field-content .perfil-ritmo dt,
+.perfil-field-content .perfil-ritmo dd {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.perfil-field-content .perfil-ritmo dt,
+.perfil-field-content .perfil-ritmo dt * {
+  font-size: clamp(0.5rem, 0.7vmax, 0.7rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2vmin;
+  text-transform: uppercase;
+  color: rgba(var(--clr-acnt), 1) !important;
+}
+
+.perfil-field-content .perfil-ritmo dd,
+.perfil-field-content .perfil-ritmo dd * {
+  font-size: var(--txt-size-3) !important;
+  text-transform: uppercase;
+  color: var(--clr-txt);
+}
