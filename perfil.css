@@ -742,18 +742,16 @@ td.perfil-tienda img {
   text-transform: uppercase;
   color: var(--clr-txt);
 }
-/* No mostrar el perfil hasta que esté armado */
-.perfil-view {
-  opacity: 0;
-  animation: perfil-aparece 0.3s ease 4s forwards;
+/* Los datos de la fila se ven recién cuando ya están acomodados */
+.perfil-info > dl:not(#field_id11) {
+  visibility: hidden;
 }
 
-.perfil-view.perfil-listo {
-  opacity: 1;
-  animation: none;
-  transition: opacity 0.3s ease;
+.perfil-field-content > dl {
+  animation: datos-aparecen 0.3s ease;
 }
 
-@keyframes perfil-aparece {
+@keyframes datos-aparecen {
+  from { opacity: 0; }
   to { opacity: 1; }
 }
