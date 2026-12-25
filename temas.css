@@ -1235,3 +1235,11 @@ a.pag-img.left:before {
     }
   }
 }
+
+.postprofile-ritmo .postprofile-field-label {
+  align-self: flex-start;
+  background: rgba(var(--clr-acnt), 1);
+  color: #14120f;
+  padding: 2px 6px;
+  margin-bottom: 4px;
+}
