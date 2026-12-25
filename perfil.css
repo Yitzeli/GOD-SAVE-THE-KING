@@ -742,3 +742,18 @@ td.perfil-tienda img {
   text-transform: uppercase;
   color: var(--clr-txt);
 }
+/* No mostrar el perfil hasta que esté armado */
+.perfil-view {
+  opacity: 0;
+  animation: perfil-aparece 0.3s ease 4s forwards;
+}
+
+.perfil-view.perfil-listo {
+  opacity: 1;
+  animation: none;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes perfil-aparece {
+  to { opacity: 1; }
+}
